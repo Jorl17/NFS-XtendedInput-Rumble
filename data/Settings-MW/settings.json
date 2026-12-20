@@ -1,0 +1,89 @@
+{
+  "format": "asi-settings",
+  "version": "1.0",
+  "plugin": {
+    "id": "NFS_XtendedInput",
+    "name": "@plugin.name",
+    "games": [ { "name": "Need for Speed Most Wanted", "exe": [ "speed.exe" ] } ]
+  },
+  "pages": [
+    { "id": "controller", "title": "@page.controller", "section": "gamepad" }
+  ],
+  "settings": [
+    {
+      "id": "Rumble.TriggerStrength", "type": "float", "default": 1.0,
+      "min": 0.0, "max": 2.0, "step": 0.1, "decimals": 1,
+      "label": "@trigger.strength", "description": "@trigger.strength.description",
+      "group": "@group.triggers", "control": [ "slider" ], "storage": "native"
+    },
+    {
+      "id": "Camera.Enable", "type": "bool", "default": 1,
+      "label": "@camera.enable", "description": "@camera.enable.description",
+      "group": "@group.camera", "storage": "native"
+    },
+    {
+      "id": "Camera.StickLookSensitivity", "type": "float", "default": 1.0,
+      "min": 0.2, "max": 3.0, "step": 0.1, "decimals": 1,
+      "label": "@camera.sensitivity", "description": "@camera.sensitivity.description",
+      "group": "@group.camera", "control": [ "slider" ], "storage": "native",
+      "enabledIf": { "setting": "Camera.Enable", "equals": 1 }
+    },
+    {
+      "id": "Camera.InvertLook", "type": "bool", "default": 0,
+      "label": "@camera.invert", "description": "@camera.invert.description",
+      "group": "@group.camera", "storage": "native",
+      "enabledIf": { "setting": "Camera.Enable", "equals": 1 }
+    },
+    {
+      "id": "Camera.ReturnTimeout", "type": "float", "default": 3.0,
+      "min": 0.0, "max": 10.0, "step": 0.5, "decimals": 1, "unit": "s",
+      "label": "@camera.returntimeout", "description": "@camera.returntimeout.description",
+      "group": "@group.camera", "control": [ "slider" ], "storage": "native",
+      "enabledIf": { "setting": "Camera.Enable", "equals": 1 }
+    },
+    {
+      "id": "Camera.ReturnSpeed", "type": "float", "default": 2.0,
+      "min": 0.5, "max": 5.0, "step": 0.5, "decimals": 1,
+      "label": "@camera.returnspeed", "description": "@camera.returnspeed.description",
+      "visibility": "file", "storage": "native"
+    },
+    {
+      "id": "Camera.ReturnOnRelease", "type": "bool", "default": 0,
+      "label": "@camera.returnonrelease", "description": "@camera.returnonrelease.description",
+      "visibility": "file", "storage": "native"
+    },
+    {
+      "id": "Camera.OnlyAllowHorizontalStickMovement", "type": "bool", "default": 0,
+      "label": "@camera.horizontal", "description": "@camera.horizontal.description",
+      "visibility": "file", "storage": "native"
+    },
+    {
+      "id": "Camera.StickCurve", "type": "float", "default": 1.0,
+      "min": 0.2, "max": 5.0, "step": 0.1, "decimals": 1,
+      "label": "@camera.curve", "description": "@camera.curve.description",
+      "visibility": "file", "storage": "native"
+    },
+    {
+      "id": "Camera.PitchMin", "type": "float", "default": -30.0,
+      "min": -80.0, "max": 0.0, "step": 5.0, "decimals": 0,
+      "label": "@camera.pitchmin", "description": "@camera.pitchmin.description",
+      "visibility": "file", "storage": "native"
+    },
+    {
+      "id": "Camera.PitchMax", "type": "float", "default": 60.0,
+      "min": 0.0, "max": 80.0, "step": 5.0, "decimals": 0,
+      "label": "@camera.pitchmax", "description": "@camera.pitchmax.description",
+      "visibility": "file", "storage": "native"
+    },
+    {
+      "id": "Camera.RecenterOnStickClick", "type": "bool", "default": 1,
+      "label": "@camera.recenter", "description": "@camera.recenter.description",
+      "visibility": "file", "storage": "native"
+    },
+    {
+      "id": "Camera.Debug", "type": "bool", "default": 0,
+      "label": "@camera.debug", "description": "@camera.debug.description",
+      "visibility": "file", "storage": "native"
+    }
+  ]
+}

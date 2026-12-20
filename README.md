@@ -16,12 +16,13 @@ Controller support for the Need for Speed games by Black Box, in one repository.
 
 This repository is based on the Xtended Input plugins by Lovro Pleše (xan1242): [NFS-XtendedInput](https://github.com/xan1242/NFS-XtendedInput) and [NFSU-XtendedInput](https://github.com/xan1242/NFSU-XtendedInput).
 
-For a few years now, the original author has announced a major rewrite of the projects, **This repository is not that rewrite.** It does only four things:
+For a few years now, the original author has announced a major rewrite of the projects, **This repository is not that rewrite.** It does only the following things:
 
 - puts the author's two projects together in a single repository and solution (with a one-click `build.bat`);
 - adds rumble support;
 - reads the controllers through SDL3, so PlayStation, Nintendo and generic pads work and rumble without a wrapper;
-- fixes the engine sound of Underground 2 at high frame rates.
+- fixes the engine sound of Underground 2 at high frame rates;
+- adds a right-stick chase camera to Most Wanted, and puts the trigger strength and the camera settings in the options menu of the Most Wanted Fusion Fix.
 
 Everything else is left as it was in the original projects: button mappings, button icons, menus and configuration. All credit for the base plugins goes to the original authors (see [Credits](#credits)).
 
@@ -82,6 +83,21 @@ Two styles, selected with `ModernRumble` in the `[Rumble]` section of the ini:
 - `ModernRumble = 0`: PS2 accurate rumble. Underground 1/2 play the level of the game's own console engine, with the big motor following it and the small motor switched on above 128 like the DualShock 2 driver of the PS2 builds. Most Wanted, Carbon and Undercover use a port of their PS2 engine (only the big motor). ProStreet uses a port of its own PS2 engine: the game still calls the PS2 rumble methods (tire slip, slip angle, skid, boost, hits), which are empty on PC; the plugin fills them in with the PS2 code and mixes them like the PS2 build (big motor = strongest of slip, skid, crash, boost and hit). Until the game calls them, the MW style engine is used.
 
 `ImpactStrength`, `LandingStrength`, `RoadStrength`, `AsphaltStrength`, `EngineStrength`, `TriggerStrength`, `Strength` and the motor settings tune it; `Log = 1` writes a diagnostic log next to the plugin, including what the modern engine reads from the car every 2 seconds. ProStreet requires the 1.1 executable.
+
+### Most Wanted: right-stick camera and settings in the game
+
+**Right-stick camera.** During a race the right stick turns the chase camera (the close and far chase views) around the car. After `ReturnTimeout` seconds without the stick, the camera swings back behind the moving car, and pressing the right stick puts it back at once (when R3 has no other binding). A stick axis that a driving action uses never turns the camera. In the default bindings, up and down of the right stick shift gears, so the camera only turns left and right until those bindings are removed. The settings are in the `[Camera]` section of `NFS_XtendedInput.ini`. The orbit is the Carbon chase camera of [Xtended Input NG](https://github.com/Pro-Tweaker/XtendedInputNG) by Pro-Tweaker, ported to Most Wanted.
+
+The [Fusion Fix](https://github.com/ThirteenAG/WidescreenFixesPack) for Most Wanted has its own free look (`FreeLook` in `NFSMostWanted.FusionFix.cfg`), driven by the mouse and by sticks that DirectInput sees. This plugin hides the pad from DirectInput, so that free look never sees the pad. Both free looks move the same camera, so the right-stick camera stays off while `FreeLook = 1`. Set `FreeLook = 0` in the Fusion Fix, in its cfg or in the game under Options > Plugins > Fusion Fix. The log shows which of the two is active.
+
+**Settings in the game.** With the Fusion Fix installed, the game's options menu (also in the pause menu) has a Plugins category with a page for this plugin, Options > Plugins > Xtended Input, with these settings:
+
+- Trigger Strength (`[Rumble] TriggerStrength`, 0.0 - 2.0);
+- Right-Stick Camera, Camera Speed, Invert Camera and Camera Return Delay (`[Camera] Enable`, `StickLookSensitivity`, `InvertLook`, `ReturnTimeout`).
+
+A change applies at once, also in the middle of a race, and is written to `NFS_XtendedInput.ini`. The page uses the [ASI Settings](https://github.com/ThirteenAG/FusionFixUtils/tree/master/asi_settings) interface of ThirteenAG: the plugin exports `AsiSettings_GetApi` and carries a description of its settings (`data/Settings-MW`). Without the Fusion Fix the settings are only in the ini.
+
+The Controls page of the Most Wanted options menu stays hidden, as in the original plugin.
 
 ### Underground 2: engine sound at high frame rates
 
@@ -227,6 +243,8 @@ Delete `scripts\NFS_XtendedInput.*` (or `scripts\NFSU_XtendedInput.*`), `scripts
 - LINK/2012 - injector
 - pulzed - mINI
 - Sam Lantinga and the SDL contributors - SDL3
+- Pro-Tweaker - the chase camera of [Xtended Input NG](https://github.com/Pro-Tweaker/XtendedInputNG), ported to Most Wanted
+- ThirteenAG - the ASI Settings interface (`src/inc/asi_settings/asi_settings.h`) and the Plugins menu of the Fusion Fix
 
 ## License
 

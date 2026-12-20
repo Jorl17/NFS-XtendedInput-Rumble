@@ -1778,6 +1778,13 @@ void DummyFunc() { return; }
 void __stdcall DummyFuncStd(BOOL dummy) { return; }
 #endif  // GAME_UC
 
+// range of [Rumble] TriggerStrength
+constexpr float TRIGGER_STRENGTH_MIN = 0.0f;
+constexpr float TRIGGER_STRENGTH_MAX = 2.0f;
+
+#include "ChaseCamera.hpp"
+#include "InGameSettings.hpp"
+
 void InitConfig() {
   //CIniReader inireader("");
   mINI::INIFile      inifile(cfgIniName);
@@ -1828,7 +1835,9 @@ void InitConfig() {
     if (r.has("RoadStrength")) ConsoleRumble.road = clampf(std::stof(r["RoadStrength"]), 0.0f, 4.0f);
     if (r.has("LandingStrength")) ConsoleRumble.landing = clampf(std::stof(r["LandingStrength"]), 0.0f, 4.0f);
     if (r.has("EngineStrength")) ConsoleRumble.engine = clampf(std::stof(r["EngineStrength"]), 0.0f, 4.0f);
-    if (r.has("TriggerStrength")) ConsoleRumble.triggers = clampf(std::stof(r["TriggerStrength"]), 0.0f, 2.0f);
+#ifndef HAS_IN_GAME_SETTINGS
+    if (r.has("TriggerStrength")) ConsoleRumble.triggers = clampf(std::stof(r["TriggerStrength"]), TRIGGER_STRENGTH_MIN, TRIGGER_STRENGTH_MAX);
+#endif
     if (r.has("AsphaltStrength")) ConsoleRumble.asphalt = clampf(std::stof(r["AsphaltStrength"]), 0.0f, 4.0f);
     if (r.has("ModernRumble")) ConsoleRumble.modern = std::stol(r["ModernRumble"]) != 0;
     ConsoleRumble.log = RumbleConfig.log;
@@ -1839,6 +1848,10 @@ void InitConfig() {
     }
 #endif
   }
+#ifdef HAS_IN_GAME_SETTINGS
+  // [Rumble] TriggerStrength and the [Camera] section
+  InGameSettings::ReadIni(ini);
+#endif
   strcpy(RumbleConfig.logPath, "scripts\\NFS_XtendedInput_Rumble.log");
   RumbleConfig.enabled = bRumbleEnabled;
 
@@ -2146,6 +2159,9 @@ int Init() {
 #ifdef GAME_MW
   MemCardLoadAddr = reinterpret_cast<uintptr_t>(injector::MakeCALL(0x00563F33, MemoryCard_Load_Hook).get_raw<void>());
   injector::MakeCALL(0x00563CF7, MemoryCard_Load_Hook);
+#endif
+#ifdef CUBICCAMERAMOVER_LOOKAT_CALL_ADDR
+  InstallChaseCamera();
 #endif
   // Init state
   ZeroMemory(g_Controllers, sizeof(CONTROLLER_STATE) * MAX_CONTROLLERS);

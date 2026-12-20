@@ -163,6 +163,15 @@ unsigned int DebugWorldCameraMover_Update_Addr = 0x0047E7B0;
 #define DEBUGWORLDCAMERAMOVER_STACK_OFFSET  0x1C
 #define DEBUGWORLDCAMERAMOVER_STACK_OFFSET2 0x1C
 
+// chase camera: the CubicCameraMover::Update slot of its vtable and the function in it, the call
+// to eCreateLookAtMatrix in that function, and the view mode and look-behind flag of the mover
+#define CUBICCAMERAMOVER_UPDATE_VT_ADDR    0x00894CD0
+#define CUBICCAMERAMOVER_UPDATE_ADDR       0x0047D3C0
+#define CUBICCAMERAMOVER_LOOKAT_CALL_ADDR  0x0047DCBC
+#define ECREATELOOKATMATRIX_ADDR           0x006CF0A0
+#define CUBICCAMERAMOVER_VIEWMODE_OFFSET   0x9C
+#define CUBICCAMERAMOVER_LOOKBEHIND_OFFSET 0xA1
+
 // REBINDABLE ACTIONS -- these will change textures based on bindings
 // all FE action definitions will be changeable
 // CROSS

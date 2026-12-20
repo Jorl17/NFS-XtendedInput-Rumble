@@ -803,6 +803,9 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClInclude Include="Definitions.h" />
+    <ClInclude Include="ChaseCamera.hpp" />
+    <ClInclude Include="InGameSettings.hpp" />
+    <ClInclude Include="inc\asi_settings\asi_settings.h" />
     <ClInclude Include="..\shared\XInputFFBBridge.h" />
     <ClInclude Include="..\shared\PadInput.h" />
     <ClInclude Include="..\shared\XInputFFBConsole.h" />
@@ -866,6 +869,13 @@
     <None Include="..\data\post-build\NoTPK-Win7.bat" />
     <None Include="..\data\post-build\NoTPK.bat" />
     <None Include="NFS_XtendedInput.licenseheader" />
+  </ItemGroup>
+  <ItemGroup Condition="$(Configuration.Contains('-MW'))">
+    <ResourceCompile Include="NFS_XtendedInput_MW.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\data\Settings-MW\settings.json" />
+    <None Include="..\data\Settings-MW\text.en.json" />
   </ItemGroup>
   <ItemGroup>
     <Text Include="..\data\Config-Carbon\EventReference.txt" />
