@@ -285,16 +285,34 @@ void __fastcall UpdateHook(void* mover, void*, float seconds) {
 
 }  // namespace ChaseCamera
 
-// Installs the hooks when the game code is the one we know. Logs and does nothing otherwise.
+// The module whose code is at `address`, or NULL
+HMODULE ModuleAt(uintptr_t address) {
+  HMODULE module = NULL;
+  GetModuleHandleExA(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, (LPCSTR)address, &module);
+  return module;
+}
+
+// Installs the hooks when the game code is the one we know. Logs and does nothing otherwise. The look-at call may
+// already lead to another plugin: Fusion Fix loads before us (the ASI loader loads plugins in name order) and hooks
+// the same call for its own free look. Then we call its function in place of the game's, so both stay in the chain.
 void InstallChaseCamera() {
   using namespace ChaseCamera;
-  const uintptr_t slot   = *(uintptr_t*)CUBICCAMERAMOVER_UPDATE_VT_ADDR;
-  const uint8_t   opcode = *(uint8_t*)CUBICCAMERAMOVER_LOOKAT_CALL_ADDR;
-  const uintptr_t target = CUBICCAMERAMOVER_LOOKAT_CALL_ADDR + 5 + *(int32_t*)(CUBICCAMERAMOVER_LOOKAT_CALL_ADDR + 1);
-  if (slot != CUBICCAMERAMOVER_UPDATE_ADDR || opcode != 0xE8 || target != ECREATELOOKATMATRIX_ADDR) {
+  const uintptr_t slot      = *(uintptr_t*)CUBICCAMERAMOVER_UPDATE_VT_ADDR;
+  const uint8_t   opcode    = *(uint8_t*)CUBICCAMERAMOVER_LOOKAT_CALL_ADDR;
+  const uintptr_t target    = CUBICCAMERAMOVER_LOOKAT_CALL_ADDR + 5 + *(int32_t*)(CUBICCAMERAMOVER_LOOKAT_CALL_ADDR + 1);
+  const HMODULE   game      = GetModuleHandleA(NULL);
+  const HMODULE   targetMod = ModuleAt(target);
+  const bool      otherPlugin = targetMod != NULL && targetMod != game && targetMod != ModuleAt((uintptr_t)&InstallChaseCamera);
+  if (slot != CUBICCAMERAMOVER_UPDATE_ADDR || opcode != 0xE8 || (target != ECREATELOOKATMATRIX_ADDR && !otherPlugin)) {
     Logf("ChaseCamera: game code not recognised (Update slot %08X, look-at call %02X to %08X), the right-stick camera is off", (unsigned)slot,
          (unsigned)opcode, (unsigned)target);
     return;
+  }
+  if (otherPlugin) {
+    char name[MAX_PATH] = "";
+    GetModuleFileNameA(targetMod, name, MAX_PATH);
+    const char* file = strrchr(name, '\\');
+    Logf("ChaseCamera: the look-at call already goes to %s; we call it in place of the game's function", file ? file + 1 : name);
   }
   OriginalUpdate = (void(__thiscall*)(void*, float))slot;
   injector::WriteMemory<uintptr_t>(CUBICCAMERAMOVER_UPDATE_VT_ADDR, (uintptr_t)&UpdateHook, true);
