@@ -2026,8 +2026,10 @@ int Init() {
     }
   }
 
-  // remove the Controls option entry - it crashes the game
-  injector::MakeJMP(0x0052905D, 0x005290B4, true);
+  // remove the Controls option entry - it crashes the game. We skip only its creation (0x52905D to 0x5290A1). At
+  // 0x5290A1, right after the game adds Controls, Fusion Fix adds its "Plugins" category, where the settings of the
+  // fix and of every other plugin are, and the game then checks whether to add the next entry.
+  injector::MakeJMP(0x0052905D, 0x005290A1, true);
 
   // hook for the performance tuning screen to show the setting names
   injector::WriteMemory<unsigned int>(0x008A2A78, (unsigned int)&CustomTuningScreen_NotificationMessage_Hook, true);
