@@ -1376,6 +1376,14 @@ class InputDevice {
         // update prev values
         if (CurrValues[fDeviceIndex][i] != PrevValues[fDeviceIndex][i]) {
           // do one-time triggers here...
+          // Each shift we send, with the pad buttons held at that moment, so the log shows where a gear change came from
+          if ((i == GAMEACTION_SHIFTUP || i == GAMEACTION_SHIFTDOWN) && CurrValues[fDeviceIndex][i] > 0) {
+            char msg[160];
+            sprintf_s(msg, "Shift input: %s (pad buttons %04X, right stick %d %d, keyboard %d)", i == GAMEACTION_SHIFTUP ? "up" : "down",
+                      (unsigned)g_Controllers[0].state.Gamepad.wButtons, (int)g_Controllers[0].state.Gamepad.sThumbRX,
+                      (int)g_Controllers[0].state.Gamepad.sThumbRY, bCurrentVKeyState ? 1 : 0);
+            XInputFFB_Log(msg);
+          }
 #ifdef GAME_MW
           if (bIsActionRelativePosition((ActionID)i) && bInShowcase) {
             if (CurrValues[fDeviceIndex][i] > 0)
