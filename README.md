@@ -1,5 +1,13 @@
 # Need for Speed - Xtended Input
 
+> **This is my changed version of [NFS-XtendedInput-Rumble](https://github.com/Mixomo/NFS-XtendedInput-Rumble) by Mixomo, which is based on XtendedInput by xan1242.** For the original and its downloads, go there. There are no downloads here.
+>
+> The changes are only for Most Wanted (2005):
+>
+> - The right stick turns the camera around the car.
+> - The settings of the camera and of the triggers are in the menu of the game, under Options > Plugins, with [Fusion Fix](https://fusionfix.io/games/nfsmw).
+> - The camera also works when another plugin has changed the same code of the game.
+
 Controller support for the Need for Speed games by Black Box, in one repository. Xbox, DualShock 4, DualSense, Switch Pro and most other controllers work and rumble (through SDL3, with XInput as a fallback):
 
 | Game | Plugin | Rumble |
